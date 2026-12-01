@@ -1,0 +1,174 @@
+{
+    "schema_version": 1,
+    "description": "Synthetic language-neutral CryptPays Merchant API conformance fixtures.",
+    "api": {
+        "catalog_response": {
+            "bep20_usdt": {
+                "name": "Synthetic Tether USD",
+                "ticker": "bep20_usdt",
+                "minimum": null,
+                "decimals": 18,
+                "type": "token",
+                "asset_name": "Tether USD",
+                "symbol": "USDT",
+                "network_key": "bsc",
+                "network_name": "BNB Smart Chain",
+                "network_standard": "BEP-20",
+                "network_family": "evm",
+                "is_mainnet": true,
+                "confirmations_required": 12,
+                "additive_catalog_field": "preserved"
+            }
+        },
+        "currency_info_nullable_minimum": {
+            "ticker": "bep20_usdt",
+            "status": "active",
+            "minimum_transaction": null,
+            "confirmations_required": 12,
+            "fee_percent": "1.00",
+            "additive_info_field": "preserved"
+        },
+        "payment_creation_response": {
+            "address_in": "deposit-address",
+            "address_out": "merchant-address",
+            "callback_url": "https://merchant.example/callback?order_id=opaque-001",
+            "priority": "default",
+            "minimum_transaction_coin": null,
+            "status": "success",
+            "additive_payment_field": "preserved"
+        },
+        "payment_reuse_response": {
+            "address_in": "deposit-address",
+            "address_out": "merchant-address",
+            "callback_url": "https://merchant.example/callback?order_id=opaque-001",
+            "priority": "default",
+            "minimum_transaction_coin": null,
+            "status": "success",
+            "additive_payment_field": "preserved"
+        },
+        "structured_error": {
+            "http_status": 422,
+            "body": {
+                "status": "error",
+                "code": 1001,
+                "error": "VALIDATION_ERROR",
+                "message": "Synthetic validation failure.",
+                "errors": {
+                    "ticker": [
+                        "The ticker is invalid."
+                    ]
+                }
+            }
+        },
+        "decimal_boundaries": {
+            "smallest": "0.000000000000000001",
+            "large": "999999999999999999.999999999999999999",
+            "invalid": [
+                1.25,
+                "1e-18",
+                "-1.00"
+            ]
+        }
+    },
+    "callbacks": {
+        "timestamp": "1796083200",
+        "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArlIWcNzfHnOLXifY7jHW\nDGslUYeunoTzUTGg7Gr4EHR9T7fU2aGsL1beVo1pN3eO/sjE2iyNaW+13gfN7YWc\nHMaolv/9QbizPlDTWhlq8LVPtdBwcZjDWgj3tEyw1YzmQa74in0whGj+/lWTKTuH\nzMvMktpgK3UdVuUaXbTNKjnvB5msT11rGR7aYx4JRlzgmInBAe1tm1c9yKwHXbOl\nJeUziHTZpqVEEnTl5wfE+527CVQpIEBps/F4kuuBwc8aZaRm9ZajWFL0Rdi9aP3C\nMD7e0k4xNNbDVKq9eajLL+b196V1Qi1YVIaXSKIeEMSt9r6Y+GGcxIk+rPsV64B1\nKQIDAQAB\n-----END PUBLIC KEY-----\n",
+        "payloads": {
+            "pending": {
+                "uuid": "123e4567-e89b-42d3-a456-426614174000",
+                "address_in": "deposit-address",
+                "address_out": "merchant-address",
+                "txid_in": "incoming-transaction",
+                "txid_out": null,
+                "confirmations": 0,
+                "value": "0.000000000000000001",
+                "value_coin": "0.000000000000000001",
+                "value_forwarded": "0.000000000000000000",
+                "value_forwarded_coin": "0.000000000000000000",
+                "fee": "1.00",
+                "fee_coin": "0.000000000000000001",
+                "coin": "bep20_usdt",
+                "result": "pending",
+                "pending": 1,
+                "fixture_note": "additive-field"
+            },
+            "confirmed": {
+                "uuid": "123e4567-e89b-42d3-a456-426614174000",
+                "address_in": "deposit-address",
+                "address_out": "merchant-address",
+                "txid_in": "incoming-transaction",
+                "txid_out": "outgoing-transaction",
+                "confirmations": 12,
+                "value": "100.000000000000000001",
+                "value_coin": "100.000000000000000001",
+                "value_forwarded": "98.800000000000000001",
+                "value_forwarded_coin": "98.800000000000000001",
+                "fee": "1.00",
+                "fee_coin": "1.200000000000000000",
+                "coin": "bep20_usdt",
+                "result": "sent",
+                "pending": 0,
+                "fixture_note": "additive-field",
+                "price": "1.00000000"
+            }
+        },
+        "vectors": [
+            {
+                "id": "json-confirmed",
+                "transport": "json_post",
+                "method": "POST",
+                "host": "Merchant.Example",
+                "request_target": "/callbacks/cryptpays?order_id=order-001",
+                "raw_body_base64": "eyJ1dWlkIjoiMTIzZTQ1NjctZTg5Yi00MmQzLWE0NTYtNDI2NjE0MTc0MDAwIiwiYWRkcmVzc19pbiI6ImRlcG9zaXQtYWRkcmVzcyIsImFkZHJlc3Nfb3V0IjoibWVyY2hhbnQtYWRkcmVzcyIsInR4aWRfaW4iOiJpbmNvbWluZy10cmFuc2FjdGlvbiIsInR4aWRfb3V0Ijoib3V0Z29pbmctdHJhbnNhY3Rpb24iLCJjb25maXJtYXRpb25zIjoxMiwidmFsdWUiOiIxMDAuMDAwMDAwMDAwMDAwMDAwMDAxIiwidmFsdWVfY29pbiI6IjEwMC4wMDAwMDAwMDAwMDAwMDAwMDEiLCJ2YWx1ZV9mb3J3YXJkZWQiOiI5OC44MDAwMDAwMDAwMDAwMDAwMDEiLCJ2YWx1ZV9mb3J3YXJkZWRfY29pbiI6Ijk4LjgwMDAwMDAwMDAwMDAwMDAwMSIsImZlZSI6IjEuMDAiLCJmZWVfY29pbiI6IjEuMjAwMDAwMDAwMDAwMDAwMDAwIiwiY29pbiI6ImJlcDIwX3VzZHQiLCJyZXN1bHQiOiJzZW50IiwicGVuZGluZyI6MCwiZml4dHVyZV9ub3RlIjoiYWRkaXRpdmUtZmllbGQiLCJwcmljZSI6IjEuMDAwMDAwMDAifQ==",
+                "expected_lifecycle": "confirmed",
+                "signature": "KheFEELLpztAO7BEV+FKRf6FLeoXOUvS4OoMKAQAbESqkFBc+aEQg5wujmrkgKUNbA4mREqp+m2c0r4VrFvV89AZ7McxVoIxerOLXJ03K76SwukK+UoFLz/CBKB0jxSeA8eFdi45QV9//WpGF9BnvL8Sj/BKIF7Jg8FK2weEeUxZ8LZRSxe1v83RXiSvLWQVC4L4HEKRVXGKvBofFkr105ti330LgEJ1wuNhUBmqu6SnITLMHHOEA9YZnaIUn0ETSaS6f2A5WDQI0WCXaRNBAW3uAKxtb1y66OwU598bAA4gXr2u7qxLOxpIUlwOyy0jfqYWlP1R1zSjKpSy85ypIQ==",
+                "canonical_sha256": "737a8d6b8d1d55a3b4a9a8b13e3e9db29c35953e6f61d6588e54a6d22a436cc5"
+            },
+            {
+                "id": "get-pending",
+                "transport": "get",
+                "method": "GET",
+                "host": "Merchant.Example",
+                "request_target": "/callbacks/cryptpays?order_id=order-001&uuid=123e4567-e89b-42d3-a456-426614174000&address_in=deposit-address&address_out=merchant-address&txid_in=incoming-transaction&confirmations=0&value=0.000000000000000001&value_coin=0.000000000000000001&value_forwarded=0.000000000000000000&value_forwarded_coin=0.000000000000000000&fee=1.00&fee_coin=0.000000000000000001&coin=bep20_usdt&result=pending&pending=1&fixture_note=additive-field",
+                "raw_body_base64": "",
+                "expected_lifecycle": "pending",
+                "signature": "LnLi7fcI6ujlOvLsVTdCWbKxDYH2f+bONoBOfotCnHjXpNOfp3InnSikC1nmU7XacWj9afc8eQjPO8uWKsqTAQc7oMyAlJdJSP8vg4uOiFfnXsK9LjJgN/3jTnAWXDjp13NznruR/3zwzpcKzJSO1cDGF8mHjb8qvP9/XVCRmLGEjExXCwgb8wAB7oMXS8jr/nlfbXS886FwApfOTr9fZoPBuceNZlqijF84z16NOy3BjqrN/rGooeM56xHPtQRy7hz5YM7D/AhvOylZHTmKvB29hde2ev/2tfzGma8pURLroRCaMxukUx9ZvjkWLIijQ7hl/u6oHCYVK8WaN7ZyDQ==",
+                "canonical_sha256": "71fb61e2db6153304061e534f1018ca55c09ba12a96d28f3b4be300af1bd9a10"
+            },
+            {
+                "id": "form-confirmed",
+                "transport": "form_post",
+                "method": "POST",
+                "host": "Merchant.Example",
+                "request_target": "/callbacks/cryptpays?order_id=order-001",
+                "raw_body_base64": "dXVpZD0xMjNlNDU2Ny1lODliLTQyZDMtYTQ1Ni00MjY2MTQxNzQwMDAmYWRkcmVzc19pbj1kZXBvc2l0LWFkZHJlc3MmYWRkcmVzc19vdXQ9bWVyY2hhbnQtYWRkcmVzcyZ0eGlkX2luPWluY29taW5nLXRyYW5zYWN0aW9uJnR4aWRfb3V0PW91dGdvaW5nLXRyYW5zYWN0aW9uJmNvbmZpcm1hdGlvbnM9MTImdmFsdWU9MTAwLjAwMDAwMDAwMDAwMDAwMDAwMSZ2YWx1ZV9jb2luPTEwMC4wMDAwMDAwMDAwMDAwMDAwMDEmdmFsdWVfZm9yd2FyZGVkPTk4LjgwMDAwMDAwMDAwMDAwMDAwMSZ2YWx1ZV9mb3J3YXJkZWRfY29pbj05OC44MDAwMDAwMDAwMDAwMDAwMDEmZmVlPTEuMDAmZmVlX2NvaW49MS4yMDAwMDAwMDAwMDAwMDAwMDAmY29pbj1iZXAyMF91c2R0JnJlc3VsdD1zZW50JnBlbmRpbmc9MCZmaXh0dXJlX25vdGU9YWRkaXRpdmUtZmllbGQmcHJpY2U9MS4wMDAwMDAwMA==",
+                "expected_lifecycle": "confirmed",
+                "signature": "ns49ai1UPlOlTMyYNDw2jbW61mCtKK3Zy0L/ITek6uRgBrStKz7PfCPEcNXPhNv8KC6E41tinijWjsuORU9G6cSBpAClLpA2zbYqp34H0jQmEEcLQyxXXrmVJsmhsvQIMA1zEHSua+uU5Wejcck3Dw7fz6l/8/5ruXmWT0lZm2XdllNBneCHYDvqNqdMo9bA22lUqMjnRVXfMjp54KMGNQiTPvP8X0F2eT1vGNZ3t0mKKNSanarxREofQCqQhIo05kMJ74HCkzugHb+J3oDxv/nvj4K7MlNdGdzr9H9puSnwB+xnJ1FLeK2cDDrFI0dNYRR4d7R07asRv/WPtRyvkg==",
+                "canonical_sha256": "0266f3c8af043f4d6c70254e206df7ce04af4a9b202d2aa42c998a7ce7c5e64c"
+            }
+        ],
+        "invalid_signature_inputs": {
+            "missing_padding": "KheFEELLpztAO7BEV+FKRf6FLeoXOUvS4OoMKAQAbESqkFBc+aEQg5wujmrkgKUNbA4mREqp+m2c0r4VrFvV89AZ7McxVoIxerOLXJ03K76SwukK+UoFLz/CBKB0jxSeA8eFdi45QV9//WpGF9BnvL8Sj/BKIF7Jg8FK2weEeUxZ8LZRSxe1v83RXiSvLWQVC4L4HEKRVXGKvBofFkr105ti330LgEJ1wuNhUBmqu6SnITLMHHOEA9YZnaIUn0ETSaS6f2A5WDQI0WCXaRNBAW3uAKxtb1y66OwU598bAA4gXr2u7qxLOxpIUlwOyy0jfqYWlP1R1zSjKpSy85ypIQ",
+            "unexpected_whitespace": "KheFEELLpztAO7BEV+FKRf6FLeoXOUvS4OoMKAQAbESqkFBc+aEQg5wujmrkgKUNbA4mREqp+m2c0r4VrFvV89AZ7McxVoIxerOLXJ03K76SwukK+UoFLz/CBKB0jxSeA8eFdi45QV9//WpGF9BnvL8Sj/BKIF7Jg8FK2weEeUxZ8LZRSxe1v83RXiSvLWQVC4L4HEKRVXGKvBofFkr105ti330LgEJ1wuNhUBmqu6SnITLMHHOEA9YZnaIUn0ETSaS6f2A5WDQI0WCXaRNBAW3uAKxtb1y66OwU598bAA4gXr2u7qxLOxpIUlwOyy0jfqYWlP1R1zSjKpSy85ypIQ==\n",
+            "malformed": "not+base64!"
+        },
+        "timestamp_boundaries": {
+            "accepted_offsets_seconds": [
+                -300,
+                0,
+                300
+            ],
+            "rejected_offsets_seconds": [
+                -301,
+                301
+            ]
+        }
+    },
+    "retry_after": {
+        "reference_unix": 1796083200,
+        "integer_seconds": "17",
+        "http_date": "Tue, 01 Dec 2026 00:00:17 GMT",
+        "past_http_date": "Mon, 30 Nov 2026 23:59:59 GMT",
+        "invalid": "tomorrow"
+    }
+}
