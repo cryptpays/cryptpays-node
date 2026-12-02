@@ -4,9 +4,15 @@ Official server-side client for the public CryptPays Merchant API. Version `0.1.
 
 The SDK provides currency discovery, currency information, payment-address creation, public pricing, callback public-key retrieval, server-side payment logs, and RSA-SHA256 callback verification. It contains no wallet keys, blockchain signing, payout logic, Admin APIs, private Node APIs, telemetry, or production credentials.
 
+- Official guide: [Node.js SDK documentation](https://docs.cryptpays.com/sdk-node.html)
+- Package: [@cryptpays/sdk on npm](https://www.npmjs.com/package/@cryptpays/sdk)
+- Source and issues: [github.com/cryptpays/cryptpays-node](https://github.com/cryptpays/cryptpays-node)
+- SDK directory: [CryptPays integrations](https://cryptpays.com/integrations)
+- Release history: [CryptPays changelog](https://cryptpays.com/changelog)
+
 ## Requirements
 
-- Node.js 22, 24, or 26 while those release lines remain maintained by Node.js
+- Node.js 22 or newer; the supported release matrix covers maintained Node.js 22, 24, and 26 lines
 - Yarn 1.x for repository development
 - The built-in Fetch API or a compatible injected implementation
 
@@ -14,13 +20,15 @@ The package is TypeScript-first and ships ESM, CommonJS, and declaration files w
 
 ## Installation
 
-The npm package has not been published yet. After publication, install it with:
+Install the released package from npm:
 
 ```bash
-yarn add @cryptpays/sdk@^0.1.0
+npm install @cryptpays/sdk@^0.1.0
 ```
 
-Contributors can validate an unpublished checkout by creating a local archive:
+Yarn users can install the same release with `yarn add @cryptpays/sdk@^0.1.0`.
+
+Contributors can validate a local release archive without publishing it:
 
 ```bash
 yarn install --frozen-lockfile

@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format follows Keep a Changelog, and releases use Semantic Versioning.
 
+## [Unreleased]
+
+### Documentation
+
+- Replace pre-publication installation wording with the released npm command and links to the official SDK guide, integrations directory, and public changelog.
+
 ## [0.1.0] - 2026-12-01
 
 ### Added
